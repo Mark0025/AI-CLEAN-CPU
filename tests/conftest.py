@@ -1,7 +1,8 @@
 """Basic pytest configuration."""
 
+
 import pytest
-from pathlib import Path
+
 
 @pytest.fixture
 def test_directory(tmp_path):

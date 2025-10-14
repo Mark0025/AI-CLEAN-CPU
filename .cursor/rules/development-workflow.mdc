@@ -1,0 +1,48 @@
+---
+alwaysApply: true
+description: Development workflow and code quality maintenance
+---
+
+# Development Workflow Standards
+
+## Before Making Changes
+
+1. **Run linter**: `ruff check . --fix` to auto-fix issues
+2. **Format code**: `black .` to ensure consistent formatting
+3. **Check types**: `mypy .` to catch type errors
+4. **Check for unused imports**: `ruff check . --select F401`
+
+## Code Quality Tools
+
+- **Ruff** - Catches 95% of issues automatically
+- **Black** - Formats code consistently
+- **MyPy** - Finds type errors before runtime
+- **Pre-commit** - Runs all checks before commits
+
+## File Organization
+
+- Keep related functionality in modules
+- Use clean imports: `from core.commands import get_numbered_commands`
+- Don't load JSON directly in business logic
+- Separate concerns: CLI, business logic, data models
+
+## Testing
+
+- Test both interactive and command-line modes
+- Test async operations with proper cancellation
+- Test error handling and edge cases
+- Use proper logging for debugging
+
+## Documentation
+
+- Update [commands.json](mdc:core/chat_interface/commands.json) when adding commands
+- Document new functions with docstrings
+- Keep README.md updated with new features
+- Use type hints as documentation
+
+## Never Do This
+
+- Don't commit code without running linters
+- Don't ignore type errors
+- Don't mix JSON loading with business logic
+- Don't skip error handling in async operations

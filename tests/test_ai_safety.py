@@ -1,11 +1,12 @@
 """Test suite for AI safety features."""
 
-import pytest
-from unittest.mock import Mock, patch, AsyncMock
 from pathlib import Path
+from unittest.mock import AsyncMock, Mock, patch
 
-from utils.ai_safety import AISafetyCheck
-from utils.cache_manager import CacheManager
+import pytest
+from ai_clean_cpu.utils.ai_safety import AISafetyCheck
+from ai_clean_cpu.utils.cache_manager import CacheManager
+
 
 @pytest.fixture
 def mock_openai():
@@ -17,46 +18,51 @@ def mock_openai():
         ]
         yield mock
 
+
 @pytest.fixture
-def ai_safety(mock_openai):
+def ai_safety(mock_openai):  # noqa: ARG001
     """Create AISafetyCheck instance with mocked OpenAI."""
-    with patch("utils.ai_safety.AISafetyCheck.get_final_confirmation", 
-              new_callable=AsyncMock, return_value=True):
+    with patch(
+        "ai_clean_cpu.utils.ai_safety.AISafetyCheck.get_final_confirmation",
+        new_callable=AsyncMock,
+        return_value=True,
+    ):
         return AISafetyCheck()
+
 
 @pytest.fixture
 def cache_manager(tmp_path):
     """Create CacheManager with temporary directory."""
     return CacheManager(cache_dir=str(tmp_path / "cache"))
 
+
 class TestAISafety:
     """Test cases for AI safety features."""
-    
+
     async def test_directory_recommendation(self, ai_safety, mock_openai):
         """Test getting directory recommendations."""
-        location = "/test/path"
         is_safe = await ai_safety.get_directory_recommendation()
-        
+
         assert mock_openai.called
         assert isinstance(is_safe, bool)
-    
+
     async def test_validate_empty_directory(self, ai_safety, mock_openai):
         """Test directory validation."""
         test_path = Path("/test/empty/dir")
         is_safe = await ai_safety.validate_empty_directory(test_path)
-        
+
         assert mock_openai.called
         assert isinstance(is_safe, bool)
-    
+
     async def test_cached_responses(self, ai_safety, cache_manager, mock_openai):
         """Test that responses are properly cached."""
         test_path = Path("/test/cache/dir")
-        
+
         # First call should use API
         result1 = await ai_safety.validate_empty_directory(test_path)
         assert mock_openai.call_count == 1
-        
+
         # Second call should use cache
         result2 = await ai_safety.validate_empty_directory(test_path)
         assert mock_openai.call_count == 1  # No additional API calls
-        assert result1 == result2 
+        assert result1 == result2

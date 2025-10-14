@@ -1,0 +1,55 @@
+---
+globs: core/*.py,utils/*.py,cli.py
+description: Error handling and user experience standards
+---
+
+# Error Handling Standards
+
+## User-Friendly Error Messages
+
+Always provide clear, actionable error messages:
+
+- Use Rich formatting for better visibility
+- Explain what went wrong and how to fix it
+- Don't show raw exception traces to users
+
+## Async Error Handling
+
+```python
+try:
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+except KeyboardInterrupt:
+    logger.info("Operation cancelled by user")
+    return self.response_builder.build_warning_response("Operation cancelled")
+except Exception as e:
+    logger.error(f"Error in operation: {e}")
+    return self.response_builder.build_error_response(f"Error: {e}")
+```
+
+## Progress Operations
+
+- Show progress for long-running operations
+- Handle cancellation gracefully
+- Log errors to both console and files
+- Use [utils/progress_logger.py](mdc:utils/progress_logger.py) for consistent logging
+
+## CLI Error Handling
+
+- Catch exceptions in Click commands
+- Show user-friendly error messages
+- Log detailed errors for debugging
+- Don't crash the CLI on errors
+
+## Logging
+
+- Use structured logging with loguru
+- Log to both console and files
+- Include context in log messages
+- Use appropriate log levels (INFO, WARNING, ERROR)
+
+## Never Do This
+
+- Don't show raw exception traces to users
+- Don't ignore KeyboardInterrupt
+- Don't leave operations hanging without cancellation
+- Don't log sensitive information

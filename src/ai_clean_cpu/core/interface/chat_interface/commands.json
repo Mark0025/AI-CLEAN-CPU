@@ -1,0 +1,142 @@
+{
+  "commands": {
+    "1": {
+      "name": "Scan user directories",
+      "description": "Find biggest space hogs",
+      "method": "analyze_system_wide",
+      "category": "analysis"
+    },
+    "2": {
+      "name": "Interactive cleanup",
+      "description": "Walk through each item",
+      "method": "interactive_cleanup",
+      "category": "cleanup"
+    },
+    "3": {
+      "name": "Analyze current directory",
+      "description": "Find space wasters here",
+      "method": "analyze_disk_space",
+      "category": "analysis"
+    },
+    "4": {
+      "name": "Find & delete empty files",
+      "description": "Clean up empty files and directories",
+      "method": "delete_empty_items",
+      "category": "cleanup"
+    },
+    "5": {
+      "name": "List directory contents",
+      "description": "Show what's in current directory",
+      "method": "list_contents",
+      "category": "navigation"
+    },
+    "6": {
+      "name": "Change directory",
+      "description": "Navigate to different folder",
+      "method": "change_directory",
+      "category": "navigation"
+    },
+    "7": {
+      "name": "Show help",
+      "description": "Display all available commands",
+      "method": "show_help",
+      "category": "help"
+    },
+    "8": {
+      "name": "Exit",
+      "description": "Quit the application",
+      "method": "exit_app",
+      "category": "system"
+    },
+    "delete temp": {
+      "name": "Delete temporary files",
+      "description": "Remove temporary files and folders",
+      "method": "delete_temp_files",
+      "category": "cleanup"
+    },
+    "delete cache": {
+      "name": "Delete cache files",
+      "description": "Remove cache files and folders",
+      "method": "delete_cache_files",
+      "category": "cleanup"
+    },
+    "delete logs": {
+      "name": "Delete log files",
+      "description": "Remove log files",
+      "method": "delete_log_files",
+      "category": "cleanup"
+    },
+    "delete empty": {
+      "name": "Delete empty files",
+      "description": "Remove empty files and directories",
+      "method": "delete_empty_items",
+      "category": "cleanup"
+    }
+  },
+  "natural_language": {
+    "directory_listing": [
+      "what's in",
+      "show directory",
+      "show me what's",
+      "list",
+      "contents",
+      "show contents"
+    ],
+    "empty_files": [
+      "show empty files",
+      "show me empty files"
+    ],
+    "empty_directories": [
+      "show empty directories",
+      "show me empty directories"
+    ],
+    "navigation": [
+      "go to",
+      "navigate to",
+      "change to"
+    ],
+    "deletion": [
+      "delete",
+      "remove",
+      "clean"
+    ],
+    "disk_analysis": [
+      "analyze disk",
+      "disk space",
+      "space analysis",
+      "find space wasters",
+      "disk cleanup",
+      "clean disk",
+      "free space",
+      "space usage"
+    ],
+    "interactive_cleanup": [
+      "cleanup walkthrough",
+      "cleanup one by one",
+      "interactive cleanup",
+      "step by step cleanup",
+      "guided cleanup"
+    ],
+    "system_analysis": [
+      "analyze system",
+      "system analysis",
+      "scan computer",
+      "scan mac",
+      "full scan",
+      "entire system"
+    ]
+  },
+  "responses": {
+    "welcome": "🤖 AI Cleanup Assistant - Simple Commands",
+    "help_prompt": "💡 Just type the number (1, 2, 3, etc.)",
+    "history_prompt": "💡 Use ↑↓ arrows for command history",
+    "cancel_prompt": "💡 Press Ctrl+C to cancel any operation",
+    "ai_protection": "🛡️  Your AI files (.claude, .cursor, .warp) are protected!",
+    "unknown_command": "Not sure what you want to do. Try:",
+    "suggestions": [
+      "A terminal command directly (ls, cd, grep, etc.)",
+      "Ask 'What's in <location>?'",
+      "Type 'help' for more options"
+    ]
+  }
+}

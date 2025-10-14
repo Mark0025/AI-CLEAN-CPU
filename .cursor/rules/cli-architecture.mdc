@@ -1,0 +1,38 @@
+---
+globs: cli.py,main.py,core/chat_interface/*.py
+description: CLI architecture and command handling patterns
+---
+
+# CLI Architecture Standards
+
+## Hybrid CLI System
+
+Maintain both JSON commands AND Click CLI for maximum flexibility:
+
+- **JSON commands** - For interactive menu mode (numbered commands 1-8)
+- **Click CLI** - For command-line usage (`cleanup scan`, `cleanup analyze`)
+
+## Command Loading
+
+- Use [core/commands.py](mdc:core/commands.py) for clean command imports
+- Import: `from core.commands import get_numbered_commands, get_command_info`
+- Don't load JSON directly in CLI code
+
+## CLI Structure
+
+- [cli.py](mdc:cli.py) - Main CLI with Rich formatting and Click commands
+- [main.py](mdc:main.py) - Simple entry point that starts interactive mode
+- [core/chat_interface/main_interface.py](mdc:core/chat_interface/main_interface.py) - Business logic
+
+## User Experience
+
+- Always show progress for long-running operations using Rich Progress
+- Handle KeyboardInterrupt gracefully with user-friendly messages
+- Use Rich panels and tables for better visual output
+- Provide both interactive and command-line interfaces
+
+## Command Registration
+
+- Register methods in [main_interface.py](mdc:core/chat_interface/main_interface.py) `_register_methods()`
+- Map JSON commands to internal methods
+- Keep command definitions in [commands.json](mdc:core/chat_interface/commands.json)

@@ -1,0 +1,77 @@
+---
+globs: *.md,docs/*.md
+description: Documentation and project structure standards
+---
+
+# Documentation Standards
+
+## Required Documentation Files
+
+- **index.md** - Project overview, quick start, main features
+- **tree.md** - Generated file structure using `treeperm` alias
+- **architecture.md** - System design, patterns, and decisions
+- **README.md** - Installation and basic usage
+
+## Auto-Generated Documentation
+
+Use these tools for automatic documentation:
+
+- **pdoc** - Generate API documentation from docstrings
+- **mkdocs** - Create beautiful documentation sites
+- **mermaid** - Generate diagrams from code comments
+- **treeperm** - Custom alias for file structure generation
+
+## Documentation Structure
+
+```markdown
+# Project Name
+
+## Quick Start
+
+- Installation steps
+- Basic usage examples
+- Common commands
+
+## Architecture
+
+- System overview
+- Key components
+- Data flow diagrams
+
+## API Reference
+
+- Auto-generated from docstrings
+- Type hints as documentation
+- Examples for each function
+
+## Development
+
+- Setup instructions
+- Code quality tools
+- Testing guidelines
+```
+
+## Code Documentation
+
+- **Docstrings** for all public functions
+- **Type hints** as inline documentation
+- **Comments** for complex logic
+- **Examples** in docstrings
+
+## Mermaid Diagrams
+
+Generate diagrams from code:
+
+```python
+# @mermaid: flowchart TD
+#     A[User Input] --> B[Command Handler]
+#     B --> C[Business Logic]
+#     C --> D[Response Builder]
+```
+
+## Never Do This
+
+- Don't skip documentation
+- Don't duplicate information
+- Don't let docs get outdated
+- Don't write docs without examples

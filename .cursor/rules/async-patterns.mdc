@@ -1,0 +1,48 @@
+---
+globs: core/*.py,utils/*.py
+description: Async programming patterns and error handling
+---
+
+# Async Programming Standards
+
+## Error Handling
+
+Always handle async operations with proper error handling:
+
+```python
+try:
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+except KeyboardInterrupt:
+    logger.info("Operation cancelled by user")
+    # Cancel all tasks
+    for task in tasks:
+        if hasattr(task, 'cancel'):
+            task.cancel()
+    raise
+```
+
+## Use Async Utilities
+
+- Import from [async_utils.py](mdc:async_utils.py) for proper async patterns
+- Use `AsyncTaskManager` for managing concurrent tasks
+- Use `run_with_progress()` for progress tracking
+- Use `safe_async_operation()` context manager
+
+## Progress Monitoring
+
+- Use [utils/progress_logger.py](mdc:utils/progress_logger.py) for real-time updates
+- Show progress with Rich Progress bars
+- Log to both console and files using loguru
+
+## Disk Analysis
+
+- Use [core/progress_analyzer.py](mdc:core/progress_analyzer.py) for disk analysis
+- Always start/stop progress monitoring
+- Handle cancellation gracefully
+
+## Never Do This
+
+- Don't use `asyncio.gather()` without `return_exceptions=True`
+- Don't ignore KeyboardInterrupt exceptions
+- Don't leave tasks running without proper cleanup
+- Don't use blocking operations in async functions

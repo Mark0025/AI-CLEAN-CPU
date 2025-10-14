@@ -1,0 +1,82 @@
+---
+alwaysApply: false
+description: Learning capture and documentation patterns
+---
+
+# Learning Capture Standards
+
+## When to Capture Learning
+
+Use these trigger phrases to capture important discoveries:
+
+- "Great job, log this"
+- "Nice work, make a record"
+- "Document this"
+- "Capture this learning"
+- "Save this for later"
+- "That worked!"
+
+## Learning Narrative Structure
+
+Each learning should include:
+
+1. **The Problem** - What issue did we encounter?
+2. **Initial Assumption** - "We thought this was true..."
+3. **Actual Reality** - "What we discovered was actually true..."
+4. **Troubleshooting Journey** - Steps we took to discover the truth
+5. **The Solution** - What finally worked
+6. **The Takeaway** - "So now we know..." or "So now we do it this way..."
+
+## Learning Documentation
+
+- **Location**: `DEV_MAN/LEARNING/concepts/`
+- **Format**: Markdown with Mermaid diagrams
+- **Naming**: `concept-name.md`
+- **Include**: Runtime analysis, performance implications, code examples
+
+## Visual Learning
+
+- **Mermaid diagrams** for relationships and flow
+- **Performance tables** with real numbers
+- **Code examples** from our actual codebase
+- **Before/after comparisons**
+
+## Knowledge Harvesting
+
+- **Update Cursor rules** based on learnings
+- **Create reusable patterns** from solutions
+- **Document anti-patterns** to avoid
+- **Share insights** with the team
+
+## Example Learning Capture
+
+```markdown
+# Learning: Python Packaging Import System
+
+## The Problem
+
+Our main.py was using sys.path hacks...
+
+## What We Initially Thought
+
+We thought sys.path modification was reasonable...
+
+## What We Discovered
+
+The expert revealed this creates production divergence...
+
+## The Solution
+
+Use proper package structure with editable installs...
+
+## The Takeaway
+
+So now we know: Python packaging is about stable import systems...
+```
+
+## Never Do This
+
+- Don't skip the troubleshooting journey
+- Don't forget the "why" behind solutions
+- Don't lose the narrative context
+- Don't ignore performance implications

@@ -1,0 +1,69 @@
+---
+globs: main.py,pyproject.toml,setup.py
+description: Entry point and console script standards
+---
+
+# Entry Point Standards
+
+## Console Scripts (Preferred)
+
+Define in `pyproject.toml`:
+
+```toml
+[project.scripts]
+cleanup = "ai_clean_cpu.interface.cli:cli"
+cleanup-scan = "ai_clean_cpu.interface.cli:scan_command"
+```
+
+## Click Invocation Patterns
+
+```python
+# Good - Standard Click usage
+@click.group()
+def cli():
+    pass
+
+@cli.command()
+def interactive():
+    asyncio.run(run_interactive())
+
+# Usage: cleanup interactive
+```
+
+## Entry Point Functions
+
+```python
+# Good - Simple entry point
+def main() -> None:
+    cli()  # Uses sys.argv automatically
+
+if __name__ == "__main__":
+    main()
+```
+
+## Async Boundaries
+
+```python
+# Good - Clear async boundary
+@cli.command()
+def scan():
+    asyncio.run(scan_directories())
+
+# Bad - Mixed sync/async
+def main():
+    asyncio.run(cli())  # Don't do this
+```
+
+## Development Setup
+
+1. **Install package**: `uv pip install -e .`
+2. **Run commands**: `cleanup --help`, `cleanup interactive`
+3. **No sys.path needed**: Package system handles imports
+4. **Test both modes**: Direct execution and console script
+
+## Never Do This
+
+- Don't use `sys.path.insert(0, ...)` in application code
+- Don't pass args to Click groups: `cli(["interactive"])`
+- Don't mix async/sync boundaries in entry points
+- Don't rely on file placement for imports

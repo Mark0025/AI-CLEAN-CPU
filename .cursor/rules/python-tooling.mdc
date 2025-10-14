@@ -1,0 +1,42 @@
+---
+alwaysApply: true
+description: Python development tooling and code quality standards
+---
+
+# Python Development Tooling Standards
+
+## Required Tools
+
+Always use these Python tools for code quality:
+
+- **Ruff** - Ultra-fast linting and auto-fixing
+- **Black** - Code formatting
+- **MyPy** - Static type checking
+- **Pydantic** - Data validation and type safety
+- **Pre-commit** - Automated quality checks
+
+## Code Quality Workflow
+
+1. **Before making changes**: Run `make check` (format, lint, type)
+2. **Use pre-commit**: Automatically runs all checks before commits
+3. **Pydantic at boundaries only**: Use for I/O validation, dataclass for hot paths
+4. **Async patterns**: Prefer TaskGroup (3.11+) over gather for structured concurrency
+
+## File Organization
+
+- Keep JSON configuration in separate modules with clean imports
+- Use [core/commands.py](mdc:core/commands.py) for command definitions
+- Import cleanly: `from core.commands import get_numbered_commands`
+- Don't load JSON directly in business logic
+
+## Type Safety
+
+- Use Pydantic models like [SpaceItem](mdc:models.py) for data validation
+- Add type hints to all function signatures
+- Use `dict[str, Any]` instead of `Dict[str, Any]` (Python 3.9+ style)
+
+## Async Patterns
+
+- Use [async_utils.py](mdc:async_utils.py) for proper async error handling
+- Always handle KeyboardInterrupt in async operations
+- Use `asyncio.gather(*tasks, return_exceptions=True)` for proper cancellation

@@ -5,3 +5,4 @@ tqdm
 send2trash
 pytest
 pytest-cov
+openai

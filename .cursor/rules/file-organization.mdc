@@ -1,0 +1,79 @@
+---
+alwaysApply: true
+description: File organization and module structure standards
+---
+
+# File Organization Standards
+
+## File Size Limits
+
+- **Maximum 350 lines per file** - Split into modules when exceeded
+- **Minimum 50 lines per file** - Don't create tiny files for single functions
+- **Target 150-250 lines** - Sweet spot for maintainability
+
+## Module Structure
+
+```
+src/
+├── __init__.py
+├── core/
+│   ├── __init__.py
+│   ├── analyzer/
+│   │   ├── __init__.py
+│   │   ├── disk_analyzer.py
+│   │   └── progress_analyzer.py
+│   ├── interface/
+│   │   ├── __init__.py
+│   │   ├── cli.py
+│   │   └── chat_interface.py
+│   └── ai/
+│       ├── __init__.py
+│       └── providers.py
+├── utils/
+│   ├── __init__.py
+│   ├── logging/
+│   │   ├── __init__.py
+│   │   └── progress_logger.py
+│   └── async/
+│       ├── __init__.py
+│       └── async_utils.py
+├── models/
+│   ├── __init__.py
+│   └── data_models.py
+└── docs/
+    ├── index.md
+    ├── tree.md
+    └── architecture.md
+```
+
+## DRY Principles
+
+- **Extract common functionality** into shared modules
+- **Create utility functions** for repeated patterns
+- **Use composition** over inheritance
+- **Share constants** in dedicated files
+
+## Documentation
+
+- **index.md** - Project overview and quick start
+- **tree.md** - Generated file structure (use `treeperm` alias)
+- **architecture.md** - System design and patterns
+- **Auto-generate docs** with tools like `pdoc` or `mkdocs`
+
+## Module Imports
+
+```python
+# Good - Clean imports
+from src.core.analyzer.disk_analyzer import DiskAnalyzer
+from src.utils.logging.progress_logger import ProgressLogger
+
+# Bad - Deep imports
+from core.disk_analyzer import DiskAnalyzer
+```
+
+## Never Do This
+
+- Don't create files over 350 lines
+- Don't put everything in one file
+- Don't skip `__init__.py` files
+- Don't mix concerns in single modules

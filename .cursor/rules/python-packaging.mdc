@@ -1,0 +1,44 @@
+---
+alwaysApply: true
+description: Python packaging and import system standards
+---
+
+# Python Packaging Standards
+
+## Package Structure
+
+- **Use proper package naming**: `ai_clean_cpu` not `src`
+- **Standard layout**: `src/ai_clean_cpu/` with proper `__init__.py` files
+- **No sys.path hacks**: Use editable installs instead of `sys.path.insert(0, ...)`
+
+## Entry Points
+
+- **Console scripts**: Define in `pyproject.toml` under `[project.scripts]`
+- **Editable install**: Use `uv pip install -e .` for development
+- **Standard Click**: Use `cli()` not `cli(["interactive"])`
+
+## Import Patterns
+
+```python
+# Good - Proper package imports
+from ai_clean_cpu.core.interface.cli import cli
+from ai_clean_cpu.adapters.config_loader import load_config
+
+# Bad - sys.path hacks
+sys.path.insert(0, str(project_root))
+from src.core.interface.cli import cli
+```
+
+## Development Workflow
+
+1. **Install package**: `uv pip install -e .`
+2. **Run console script**: `cleanup interactive`
+3. **No main.py needed**: Console script handles entry point
+4. **Stable imports**: Same behavior in dev and production
+
+## Never Do This
+
+- Don't modify `sys.path` in application code
+- Don't use `src` as package name
+- Don't rely on file placement for imports
+- Don't have different behavior in dev vs production

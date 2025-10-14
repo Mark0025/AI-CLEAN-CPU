@@ -1,0 +1,43 @@
+---
+globs: models.py,core/*.py
+description: Data modeling and validation standards
+---
+
+# Data Modeling Standards
+
+## Use Pydantic Models
+
+Always use Pydantic models instead of dataclasses for data validation:
+
+- [SpaceItem](mdc:models.py) - For file/directory data
+- [AnalysisResult](mdc:models.py) - For analysis results
+- [CleanupConfig](mdc:models.py) - For configuration
+- [ProgressUpdate](mdc:models.py) - For progress tracking
+
+## Model Design
+
+- Use `Field(..., description="...")` for all fields
+- Add validators for data validation
+- Use `@property` for computed fields
+- Use modern Python types: `dict[str, Any]` not `Dict[str, Any]`
+
+## Type Safety
+
+- Import models: `from models import SpaceItem, AnalysisResult`
+- Replace dataclasses with Pydantic models
+- Use type hints everywhere
+- Validate data at boundaries
+
+## Configuration
+
+- Use [CleanupConfig](mdc:models.py) for all configuration
+- Set sensible defaults
+- Validate configuration on startup
+- Use environment variables for overrides
+
+## Never Do This
+
+- Don't use dataclasses for data validation
+- Don't skip type hints
+- Don't validate data manually when Pydantic can do it
+- Don't use `Any` without good reason

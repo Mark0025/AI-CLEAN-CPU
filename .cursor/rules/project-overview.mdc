@@ -1,0 +1,46 @@
+---
+alwaysApply: true
+description: Project overview and key architectural decisions
+---
+
+# AI Cleanup Assistant - Project Overview
+
+## Architecture
+
+This is a hybrid CLI system that provides both interactive and command-line interfaces:
+
+- **Interactive Mode**: Numbered commands (1-8) using JSON configuration
+- **Command-Line Mode**: Click-based commands (`cleanup scan`, `cleanup analyze`)
+
+## Key Files
+
+- [main.py](mdc:main.py) - Entry point, starts interactive mode
+- [cli.py](mdc:cli.py) - Click CLI with Rich formatting
+- [core/chat_interface/main_interface.py](mdc:core/chat_interface/main_interface.py) - Business logic
+- [core/commands.py](mdc:core/commands.py) - Clean JSON command imports
+- [models.py](mdc:models.py) - Pydantic data models
+- [async_utils.py](mdc:async_utils.py) - Async patterns and error handling
+
+## Key Principles
+
+1. **Type Safety First** - Use Pydantic models, type hints everywhere
+2. **Clean Imports** - Abstract JSON loading behind module functions
+3. **Proper Async** - Handle cancellation, use proper error handling
+4. **User Experience** - Rich formatting, progress bars, clear error messages
+5. **Code Quality** - Ruff, Black, MyPy for automatic quality checks
+
+## Development Workflow
+
+1. Run `ruff check . --fix` before making changes
+2. Run `black .` to format code
+3. Run `mypy .` to check types
+4. Test both interactive and CLI modes
+5. Update [commands.json](mdc:core/chat_interface/commands.json) for new commands
+
+## Never Do This
+
+- Don't load JSON directly in business logic
+- Don't ignore async error handling
+- Don't skip type hints
+- Don't commit without running linters
+- Don't mix CLI and business logic

@@ -1,0 +1,85 @@
+---
+alwaysApply: true
+description: Expert feedback integration and implementation patterns
+---
+
+# Expert Feedback Integration
+
+## Expert Analysis Pattern
+
+When receiving expert feedback, always:
+
+1. **Assess Impact** - How many areas does this affect?
+2. **Agree/Disagree** - Do we agree with the recommendations?
+3. **Prioritize Changes** - Which changes are critical vs nice-to-have?
+4. **Create Learning** - Document the insights for future reference
+5. **Update Rules** - Incorporate learnings into Cursor rules
+
+## Impact Assessment Framework
+
+| Area         | Current State     | Expert Recommendation   | Impact Level    |
+| ------------ | ----------------- | ----------------------- | --------------- |
+| **Critical** | Breaks production | Fixes fundamental issue | 🔴 **Critical** |
+| **High**     | Works but fragile | Makes robust            | 🟠 **High**     |
+| **Medium**   | Minor improvement | Better patterns         | 🟡 **Medium**   |
+| **Low**      | Style preference  | Consistency             | 🟢 **Low**      |
+
+## Expert Feedback Categories
+
+### **Runtime Behavior Analysis**
+
+- Line-by-line execution explanation
+- Performance implications
+- Memory usage patterns
+- Concurrency considerations
+
+### **Architecture Patterns**
+
+- Package structure recommendations
+- Import system best practices
+- Boundary design patterns
+- Error handling strategies
+
+### **Performance Optimization**
+
+- Hot path identification
+- Resource management
+- Caching strategies
+- Async patterns
+
+## Implementation Strategy
+
+### **Phase 1: Critical Fixes**
+
+- Fix fundamental architectural issues
+- Address production divergence
+- Implement proper patterns
+
+### **Phase 2: Learning Integration**
+
+- Document insights in DEV_MAN/LEARNING
+- Create visual diagrams
+- Update Cursor rules
+- Share knowledge
+
+### **Phase 3: Pattern Application**
+
+- Apply learnings to new code
+- Refactor existing code gradually
+- Measure improvements
+- Iterate based on results
+
+## Expert Review Checklist
+
+- [ ] **What works as-is** - Identify strengths to preserve
+- [ ] **What might bite at scale** - Find potential issues
+- [ ] **Why** - Understand the reasoning behind recommendations
+- [ ] **Implementation plan** - Create actionable steps
+- [ ] **Learning capture** - Document insights for future
+
+## Never Do This
+
+- Don't ignore expert feedback without understanding why
+- Don't implement changes without assessing impact
+- Don't skip the learning capture step
+- Don't lose the narrative context of discoveries
